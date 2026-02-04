@@ -1,66 +1,43 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+"use client";
+import Input from "./input";
+import { useState, useEffect } from "react";
 
 export default function Home() {
+  const [seconds, setSeconds] = useState(0);
+  const [minutes, setMinutes] = useState(0);
+  const [timerStarted, setTimerStarted] = useState(false);
+  const [initialMinutes, setInitialMinutes] = useState(0);
+  const [initialSeconds, setInitialSeconds] = useState(0);
+
+
+  useEffect(() => {
+    let interval = null;
+
+    if (timerStarted) {
+      interval = setInterval(() => {
+        if (seconds > 0) {
+          setSeconds((prev) => prev - 1);
+        }
+        else if (seconds === 0 && minutes > 0) {
+          setMinutes((prev) => prev - 1);
+          setSeconds(59);
+        }
+        else {
+          setTimerStarted(false);
+          clearInterval(interval);
+        }
+      }, 1000);
+    } else {
+      clearInterval(interval);
+    }
+
+    return () => clearInterval(interval);
+  }, [timerStarted, seconds, minutes]);
+
+
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.js file.</h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+    <div>
+      <Input setSeconds={setSeconds} setMinutes={setMinutes} setTimerStarted={setTimerStarted} seconds={seconds} minutes={minutes} setInitialMinutes={setInitialMinutes} setInitialSeconds={setInitialSeconds} initialMinutes={initialMinutes} initialSeconds={initialSeconds} timerStarted={timerStarted} />
     </div>
   );
 }

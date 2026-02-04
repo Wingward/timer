@@ -1,0 +1,122 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #000000;
+    color: #ffffff;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-image: radial-gradient(circle at 50% 50%, #001a33 0%, #000000 70%);
+}
+
+.inputs {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+.inputs input {
+    padding: 10px 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    cursor: pointer;
+    width: 400px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: 500;
+    text-align: center;
+    background-color: rgba(255, 255, 255, 0.05);
+    color: #ffffff;
+}
+
+.inputs input:focus {
+    border-color: #007AFF;
+    box-shadow: 0 0 15px rgba(0, 122, 255, 0.2);
+    background-color: rgba(0, 122, 255, 0.05);
+}
+
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.buttons {
+    display: flex;
+    flex-direction: row;
+    gap: 29px;
+    align-items: center;
+    justify-content: center;
+
+}
+
+.buttons button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    margin-left: 10px;
+    margin-right: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: row;
+    width: 100px;
+    height: 40px;
+    font-size: 1.2rem;
+    font-weight: 500;
+    box-shadow: 0 4px 12px rgba(0, 122, 255, 0.3);
+    background: linear-gradient(145deg, #00264e, #003d7a);
+    color: #ffffff;
+}
+
+button:hover {
+    background: #0051a5;
+    box-shadow: 0 0 20px rgba(0, 122, 255, 0.4);
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+h1 {
+    font-size: 2rem;
+    text-align: center;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    color: #ffffff;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-shadow: 0 0 25px rgb(80, 156, 228);
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    justify-content: center;
+    align-items: center;
+    margin: auto;
+    margin-top: 100px;
+    margin-bottom: 100px;
+    padding: 20px;
+    width: 500px;
+    height: 500px;
+    background-color: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 30px;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5),
+        inset 0 0 1px rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(20px);
+}
