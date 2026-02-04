@@ -15,7 +15,7 @@ const Input = ({ setSeconds, setMinutes, setTimerStarted, seconds, minutes, setI
                             }
                         }}
 
-                        type="number" placeholder='Enter time in minutes'
+                        type="number" placeholder='Set minutes'
                         value={minutes === 0 ? "" : minutes}
                         onChange={(e) => {
                             let val = Number(e.target.value);
@@ -34,7 +34,7 @@ const Input = ({ setSeconds, setMinutes, setTimerStarted, seconds, minutes, setI
                             }
                         }}
 
-                        type="number" placeholder='Enter time in seconds'
+                        type="number" placeholder='Set seconds'
                         value={seconds === 0 ? "" : seconds}
                         onChange={(e) => {
                             let val = Number(e.target.value);
